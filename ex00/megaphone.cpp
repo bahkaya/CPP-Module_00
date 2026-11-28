@@ -1,0 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   megaphone.cpp                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/27 12:04:36 by bahkaya           #+#    #+#             */
+/*   Updated: 2026/11/28 16:19:01 by bahkaya          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <iostream>
+#include <unistd.h>
+
+int	main(int ac, char **av)
+{
+	std::string Str = "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
+	if (ac == 1)
+	{
+		std::cout << Str << std::endl;
+		return (0);
+	}
+	int	i;
+	int	k;
+	int UpperCase;
+
+	i = 1;
+	k = 0;
+
+	while (av[i] != NULL)
+	{
+		k = 0;
+		while(av[i][k] != '\0')
+		{
+			if(av[i][k] >= 97 && av[i][k] <= 122)
+			{
+				UpperCase = av[i][k] - 32;
+				write(1, &UpperCase, 1);
+			}
+			else
+			{
+				write(1, &av[i][k], 1);
+			}
+			k++;
+		}
+		i++;
+	}
+	std::cout << std::endl;
+	return (0);
+}
