@@ -6,7 +6,7 @@
 /*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 12:04:36 by bahkaya           #+#    #+#             */
-/*   Updated: 2026/11/28 16:19:01 by bahkaya          ###   ########.fr       */
+/*   Updated: 2026/11/28 19:21:23 by bahkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int	main(int ac, char **av)
 		std::cout << Str << std::endl;
 		return (0);
 	}
-	int	i;
-	int	k;
-	int UpperCase;
+	int		i;
+	int		k;
+	char	c;
 
 	i = 1;
 	k = 0;
@@ -35,12 +35,8 @@ int	main(int ac, char **av)
 		{
 			if(av[i][k] >= 97 && av[i][k] <= 122)
 			{
-				UpperCase = av[i][k] - 32;
-				write(1, &UpperCase, 1);
-			}
-			else
-			{
-				write(1, &av[i][k], 1);
+				c = av[i][k] - 32;
+				std::cout << c;
 			}
 			k++;
 		}
