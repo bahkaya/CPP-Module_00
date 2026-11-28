@@ -6,7 +6,7 @@
 /*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 12:04:36 by bahkaya           #+#    #+#             */
-/*   Updated: 2026/11/28 19:21:23 by bahkaya          ###   ########.fr       */
+/*   Updated: 2026/11/28 19:30:33 by bahkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,14 @@ int	main(int ac, char **av)
 		k = 0;
 		while(av[i][k] != '\0')
 		{
+			c = av[i][k];
 			if(av[i][k] >= 97 && av[i][k] <= 122)
 			{
 				c = av[i][k] - 32;
 				std::cout << c;
 			}
+			else
+				std::cout << c;
 			k++;
 		}
 		i++;
