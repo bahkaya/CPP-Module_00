@@ -6,12 +6,11 @@
 /*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 12:04:36 by bahkaya           #+#    #+#             */
-/*   Updated: 2026/11/28 19:30:33 by bahkaya          ###   ########.fr       */
+/*   Updated: 2026/11/28 19:51:51 by bahkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-#include <unistd.h>
 
 int	main(int ac, char **av)
 {
