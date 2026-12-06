@@ -6,19 +6,20 @@
 /*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/27 12:04:36 by bahkaya           #+#    #+#             */
-/*   Updated: 2026/12/06 14:44:45 by bahkaya          ###   ########.fr       */
+/*   Updated: 2026/12/06 15:52:13 by bahkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
+#include <cctype>
 
 int	main(int ac, char **av)
 {
-	std::string Str = "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
+	std::string str = "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
 	if (ac == 1)
 	{
-		std::cout << Str << std::endl;
+		std::cout << str << std::endl;
 		return (0);
 	}
 	int		i;
@@ -33,14 +34,8 @@ int	main(int ac, char **av)
 		k = 0;
 		while(av[i][k] != '\0')
 		{
-			c = av[i][k];
-			if(av[i][k] >= 97 && av[i][k] <= 122)
-			{
-				c = av[i][k] - 32;
-				std::cout << c;
-			}
-			else
-				std::cout << c;
+			c = std::toupper(av[i][k]);
+			std::cout << c;
 			k++;
 		}
 		i++;
