@@ -27,29 +27,34 @@ void	PhoneBook::AddContact()
 	std::string DarkestSecret;
 
 	std::cout << "First Name: ";
-	std::getline(std::cin, Name);
+	if (!std::getline(std::cin, Name))
+		return;
 	if (!SyntaxCheck(Name))
 		return;
 
 	std::cout << "Last Name: ";
-	std::getline(std::cin, LastName);
+	if (!std::getline(std::cin, LastName))
+		return;
 	if (!SyntaxCheck(LastName))
 		return;
 
 	std::cout << "Nick Name: ";
-	std::getline(std::cin, Nickname);
+	if (!std::getline(std::cin, Nickname))
+		return;
 	if (!SyntaxCheck(Nickname))
 		return;
 
 	std::cout << "Phone Number: ";
-	std::getline(std::cin, PhoneNumber);
+	if (!std::getline(std::cin, PhoneNumber))
+		return;
 	if (!SyntaxCheck(PhoneNumber))
 		return;
 	if (!PhoneNumberCheck(PhoneNumber))
 		return;
 
 	std::cout << "Darkest Secret: ";
-	std::getline(std::cin, DarkestSecret);
+	if (!std::getline(std::cin, DarkestSecret))
+		return;
 	if (!SyntaxCheck(DarkestSecret))
 		return;
 	Contacts[Index].SetFirstName(Name);
@@ -98,7 +103,8 @@ void	PhoneBook::SearchContact()
 		i++;
 	}
 	std::cout << "Index: ";
-	std::getline(std::cin, Command);
+	if (!std::getline(std::cin, Command))
+		return;
 	if (Command.length() == 1)
 	{	
 		if (std::isdigit(Command[0]))
@@ -118,7 +124,7 @@ void	PhoneBook::SearchContact()
 
 int	PhoneBook::SyntaxCheck(std::string Name)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	if(Name.empty())
@@ -126,9 +132,9 @@ int	PhoneBook::SyntaxCheck(std::string Name)
 		std::cout << "Field cannot be empty. " << std::endl;
 		return (0);
 	}
-	while(Name[i] != '\0' && std::isspace(Name[i]))
+	while(i < Name.length() && std::isspace(Name[i]))
 		i++;
-	if (Name[i] == '\0')
+	if (i == Name.length())
 	{
 		std::cout << "Field cannot be empty. " << std::endl;
 		return (0);
@@ -138,10 +144,10 @@ int	PhoneBook::SyntaxCheck(std::string Name)
 
 int	PhoneBook::PhoneNumberCheck(std::string PhoneNumber)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
-	while (PhoneNumber[i] != '\0')
+	while (i < PhoneNumber.length())
 	{
 		if (!std::isdigit(PhoneNumber[i]))
 		{

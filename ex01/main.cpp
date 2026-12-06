@@ -19,15 +19,22 @@ int main()
 	while(1)
 	{
 		std::cout << "Enter Command (ADD / SEARCH / EXIT) :";
-		std::getline(std::cin, Command);
-		if (std::cin.eof())
+		if (!std::getline(std::cin, Command))
+		{
+			std::cout << std::endl;
 			return (0);
+		}
 		if (Command == "ADD")
 			MyPhoneBook.AddContact();
 		else if (Command == "SEARCH")
 			MyPhoneBook.SearchContact();
 		else if (Command == "EXIT")
 			return(0);
+		if (std::cin.eof())
+		{
+			std::cout << std::endl;
+			return (0);
+		}
 	}
 	return (0);
 }
