@@ -16,12 +16,12 @@ int main()
 {
 	PhoneBook MyPhoneBook;
 	std::string Command;
-	while(1)
+	while (!std::cin.eof())
 	{
 		std::cout << "Enter Command (ADD / SEARCH / EXIT) :";
 		std::getline(std::cin, Command);
 		if (std::cin.eof())
-			return (0);
+			break;
 		if (Command == "ADD")
 			MyPhoneBook.AddContact();
 		else if (Command == "SEARCH")
@@ -29,5 +29,6 @@ int main()
 		else if (Command == "EXIT")
 			return(0);
 	}
+	std::cout << std::endl;
 	return (0);
 }

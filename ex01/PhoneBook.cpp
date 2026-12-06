@@ -28,21 +28,29 @@ void	PhoneBook::AddContact()
 
 	std::cout << "First Name: ";
 	std::getline(std::cin, Name);
+	if (std::cin.eof())
+		return;
 	if (!SyntaxCheck(Name))
 		return;
 
 	std::cout << "Last Name: ";
 	std::getline(std::cin, LastName);
+	if (std::cin.eof())
+		return;
 	if (!SyntaxCheck(LastName))
 		return;
 
 	std::cout << "Nick Name: ";
 	std::getline(std::cin, Nickname);
+	if (std::cin.eof())
+		return;
 	if (!SyntaxCheck(Nickname))
 		return;
 
 	std::cout << "Phone Number: ";
 	std::getline(std::cin, PhoneNumber);
+	if (std::cin.eof())
+		return;
 	if (!SyntaxCheck(PhoneNumber))
 		return;
 	if (!PhoneNumberCheck(PhoneNumber))
@@ -50,6 +58,8 @@ void	PhoneBook::AddContact()
 
 	std::cout << "Darkest Secret: ";
 	std::getline(std::cin, DarkestSecret);
+	if (std::cin.eof())
+		return;
 	if (!SyntaxCheck(DarkestSecret))
 		return;
 	Contacts[Index].SetFirstName(Name);
@@ -99,6 +109,8 @@ void	PhoneBook::SearchContact()
 	}
 	std::cout << "Index: ";
 	std::getline(std::cin, Command);
+	if (std::cin.eof())
+		return;
 	if (Command.length() == 1)
 	{	
 		if (std::isdigit(Command[0]))
